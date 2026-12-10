@@ -1,5 +1,5 @@
 /*
-  quick-view.js — доработка №2: быстрый просмотр товара.
+  quick-view.js — быстрый просмотр товара.
   Кнопка «Быстрый просмотр» на карточке открывает модальное окно <dialog>
   с фото, описанием, условиями ухода и ценами по размерам горшка.
   Окно создаётся через JavaScript один раз и заполняется данными товара.
@@ -21,6 +21,7 @@ function createQuickViewDialog() {
   const dialog = document.createElement('dialog');
   dialog.className = 'quick-view';
   dialog.setAttribute('aria-labelledby', 'quick-view-title');
+  dialog.setAttribute('aria-describedby', 'quick-view-summary');
 
   const closeButton = document.createElement('button');
   closeButton.type = 'button';
@@ -105,6 +106,13 @@ function fillQuickView(item) {
   );
   care.append(createCareItem('paw', item.isPetSafe ? 'Безопасно для животных' : 'Ядовито для кошек и собак'));
 
+  const status = createNode('p', 'quick-view__status', getProductStatus(item));
+  status.classList.toggle('quick-view__status--out', !item.isAvailable);
+
+  // Описание окна для экранного диктора: «Монстера деликатесная: 3 490 ₽. Статус: В наличии.»
+  const summary = createNode('p', 'visually-hidden', createProductSummary(item));
+  summary.id = 'quick-view-summary';
+
   const price = createPriceBlock(item);
   price.classList.add('quick-view__price');
 
@@ -115,7 +123,7 @@ function fillQuickView(item) {
   pageLink.href = BASE_PATH + item.url;
   actions.append(cartButton, createFavoriteButton(item), pageLink);
 
-  info.append(category, title, latin, rating, description, care, createSizeTable(item), price, actions);
+  info.append(summary, category, title, latin, rating, status, description, care, createSizeTable(item), price, actions);
   content.replaceChildren(media, info);
   markCartButtons();
 }

@@ -1,11 +1,6 @@
 /*
-  main.js — основа JavaScript интернет-магазина.
-  Практическое занятие №15: объект товара, функции и безопасный вывод.
+  main.js — общие функции цены и запуск всех модулей сайта.
 */
-
-console.log('Файл main.js подключён');
-console.log(product);
-console.table(product);
 
 // Форматирование цены: 3490 → «3 490 ₽»
 function formatPrice(price) {
@@ -34,49 +29,12 @@ function getProductStatus(product) {
   return 'В наличии';
 }
 
-// Краткое описание товара одной строкой
+// Краткое описание товара одной строкой (описание окна быстрого просмотра для экранных дикторов)
 function createProductSummary(product) {
   const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
   const status = getProductStatus(product);
   return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
 }
-
-// Результаты функций в консоли
-const discountValue = calculateDiscount(product.price, product.discountPercent);
-const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-const productSummary = createProductSummary(product);
-
-console.log('formatPrice:', formatPrice(product.price));
-console.log('calculateDiscount:', discountValue);
-console.log('calculateFinalPrice:', finalPrice);
-console.log('getProductStatus:', getProductStatus(product));
-console.log('createProductSummary:', productSummary);
-
-// Операторы сравнения и логические операторы
-const isCheap = finalPrice < 2000;
-const isGoodChoice = product.isAvailable && product.rating >= 4.5;
-console.log('Дешевле 2000 ₽:', isCheap);
-console.log('Хороший выбор (в наличии и рейтинг от 4.5):', isGoodChoice);
-
-// Безопасный вывод на страницу через textContent
-const messageElement = document.querySelector('.js-message');
-const productOutputElement = document.querySelector('.product-output');
-
-if (messageElement) {
-  messageElement.textContent = 'JavaScript подключён корректно.';
-}
-
-if (productOutputElement) {
-  productOutputElement.textContent = productSummary;
-}
-
-// Демонстрация: строка с HTML выводится как текст и не выполняется.
-// productOutputElement.innerHTML = '<img src=x onerror=alert(1)>'; // так делать нельзя
-// productOutputElement.textContent = '<img src=x onerror=alert(1)>'; // безопасно
-
-// =====================================================================
-// Контрольная работа №4: каталог, поиск, фильтры, сортировка, корзина
-// =====================================================================
 
 // Каталог: состояние → отфильтрованный список → карточки
 function initCatalog() {
@@ -271,7 +229,6 @@ function initApp() {
   initQuickView();
   initPicker();
   initForms();
-  console.log(`Каталог: ${products.length} товаров, в корзине: ${getCartCount()}`);
 }
 
 initApp();

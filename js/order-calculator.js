@@ -1,7 +1,7 @@
 /*
-  order-calculator.js — доработка №4: расчёт суммы заказа на лету.
+  order-calculator.js — расчёт суммы заказа на лету.
   Считает заказ из корзины: растения с учётом размера горшка и количества,
-  промокод, дополнительные услуги и доставку (бесплатно от 5 000 ₽ и при самовывозе).
+  промокод, дополнительные услуги и доставку по зонам (в пределах МКАД бесплатно от 5 000 ₽, самовывоз бесплатно).
   Результат выводится в корзине и пересчитывается при каждом изменении.
 */
 
@@ -33,12 +33,14 @@ function calculateOrder(form) {
   }
 
   const isCourier = !form || form.elements.delivery.value === 'courier';
-  const isFreeDelivery = goodsAfterPromo >= FREE_DELIVERY_FROM;
+  const zoneKey = form && form.elements.zone ? form.elements.zone.value : 'center';
+  const zone = deliveryZones[zoneKey] || deliveryZones.center;
+  const isFreeDelivery = zone.freeAllowed && goodsAfterPromo >= FREE_DELIVERY_FROM;
   let delivery = 0;
   let deliveryText = 'Самовывоз из шоурума';
   if (isCourier) {
-    delivery = isFreeDelivery ? 0 : DELIVERY_PRICE;
-    deliveryText = isFreeDelivery ? 'Курьер: бесплатно от 5 000 ₽' : 'Курьер по центру';
+    delivery = isFreeDelivery ? 0 : zone.price;
+    deliveryText = `Курьер (${zone.title}), ${zone.time}`;
   }
 
   return {
@@ -48,7 +50,7 @@ function calculateOrder(form) {
     delivery,
     deliveryText,
     total: goodsTotal > 0 ? goodsAfterPromo + extrasTotal + delivery : 0,
-    leftForFree: isCourier ? Math.max(FREE_DELIVERY_FROM - goodsAfterPromo, 0) : 0
+    leftForFree: isCourier && zone.freeAllowed ? Math.max(FREE_DELIVERY_FROM - goodsAfterPromo, 0) : 0
   };
 }
 
@@ -87,7 +89,7 @@ function renderOrderTotal(form) {
     notes.push(`Промокод ${activePromo} сработает, если добавить растений ещё на ${formatPrice(result.promoMissing)}.`);
   }
   if (result.leftForFree > 0) {
-    notes.push(`Ещё ${formatPrice(result.leftForFree)} — и доставка по Москве будет бесплатной.`);
+    notes.push(`Ещё ${formatPrice(result.leftForFree)} — и доставка в пределах МКАД будет бесплатной.`);
   }
   noteElement.textContent = notes.join(' ');
 }

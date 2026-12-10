@@ -13,7 +13,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const dataScript = document.querySelector('script[src$="js/data.js"]');
 const BASE_PATH = dataScript ? dataScript.getAttribute('src').replace('js/data.js', '') : '';
 
-// Пути для иконок условий ухода (те же, что в HTML-версии КР №3)
+// Пути для иконок (те же, что в HTML-разметке страниц)
 const iconShapes = {
   sun: [
     ['circle', { cx: 12, cy: 12, r: 4.5, fill: 'currentColor' }],
@@ -99,7 +99,7 @@ function getBadge(item) {
   return item.badge;
 }
 
-// Картинка карточки с srcset и sizes, как в КР №3
+// Картинка карточки с srcset и sizes
 function createProductImage(item) {
   const image = createNode('img', 'product-card__image');
   image.src = `${BASE_PATH}images/${item.image}-800.webp`;
@@ -151,7 +151,7 @@ function createCartButton(item) {
   return button;
 }
 
-// Доработка №4 (часть поиска): найденная часть названия выделяется <mark>.
+// Подсветка поиска: найденная часть названия выделяется <mark>.
 // Текст разбивается на куски и выводится через textContent, без innerHTML
 function appendHighlighted(element, text, query) {
   const normalizedQuery = normalizeText(query);
@@ -170,7 +170,7 @@ function appendHighlighted(element, text, query) {
   );
 }
 
-// Сердечко «В избранное» (доработка №1)
+// Сердечко «В избранное»
 function createFavoriteButton(item) {
   const button = createNode('button', 'favorite-toggle');
   button.type = 'button';
@@ -180,7 +180,7 @@ function createFavoriteButton(item) {
   return button;
 }
 
-// Кнопка быстрого просмотра (доработка №2)
+// Кнопка быстрого просмотра
 function createQuickViewButton(item) {
   const button = createNode('button', 'quick-view-open');
   button.type = 'button';

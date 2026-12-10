@@ -47,8 +47,43 @@ function createField(id, label, input, isRequired, hint) {
   return field;
 }
 
+function createSelect(name, options, selected) {
+  const select = h('select', { className: 'order-form__input order-form__select', name });
+  Object.entries(options).forEach(([value, text]) => {
+    select.append(h('option', { value, selected: value === selected }, text));
+  });
+  return select;
+}
+
+function createCheckbox(id, name, value, label, isRequired) {
+  const input = h('input', { className: 'order-form__checkbox', type: 'checkbox', id, name, value, required: isRequired });
+  const labelElement = h('label', { className: 'order-form__label order-form__label--inline', for: id }, label);
+  const field = h('div', { className: 'order-form__field order-form__field--checkbox' }, input, labelElement);
+  if (isRequired) {
+    labelElement.append(' ', h('span', { className: 'order-form__required', 'aria-hidden': 'true' }, '*'));
+    input.setAttribute('aria-describedby', `${id}-error`);
+    field.append(h('p', { className: 'order-form__error', id: `${id}-error` }));
+  }
+  return field;
+}
+
+// Форма оформления: те же поля, что были на странице «Оформить заказ»
 function createCheckoutForm() {
-  const delivery = h('fieldset', { className: 'order-form__field order-form__choice' },
+  // Контакты
+  const contacts = h('fieldset', { className: 'order-form__group' },
+    h('legend', { className: 'order-form__legend' }, 'Контакты'),
+    createField('checkout-name', 'Имя',
+      h('input', { className: 'order-form__input', name: 'name', type: 'text', autocomplete: 'name', required: true }), true),
+    createField('checkout-phone', 'Телефон',
+      h('input', { className: 'order-form__input', name: 'phone', type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: '+7 (900) 000-00-00', required: true }),
+      true, 'Формат: +7 (900) 000-00-00'),
+    createField('checkout-email', 'E-mail',
+      h('input', { className: 'order-form__input', name: 'email', type: 'email', autocomplete: 'email', placeholder: 'example@mail.ru' }),
+      false, 'Пришлём на почту памятку по уходу')
+  );
+
+  // Получение
+  const deliveryChoice = h('fieldset', { className: 'order-form__field order-form__choice' },
     h('legend', { className: 'order-form__label' }, 'Способ получения'),
     h('div', { className: 'segmented' },
       h('input', { className: 'segmented__input', type: 'radio', id: 'checkout-courier', name: 'delivery', value: 'courier', checked: true }),
@@ -58,37 +93,120 @@ function createCheckoutForm() {
     )
   );
 
-  const extras = h('ul', { className: 'order-form__extras' });
-  Object.entries(orderExtras).forEach(([key, extra]) => {
-    extras.append(h('li', { className: 'order-form__field order-form__field--checkbox' },
-      h('input', { className: 'order-form__checkbox', type: 'checkbox', id: `checkout-${key}`, name: 'extras', value: key }),
-      h('label', { className: 'order-form__label order-form__label--inline', for: `checkout-${key}` }, `${extra.title} (+${formatPrice(extra.price)})`)
-    ));
+  const zoneOptions = {};
+  Object.entries(deliveryZones).forEach(([key, zone]) => {
+    zoneOptions[key] = `${zone.title} — ${formatPrice(zone.price)}, ${zone.time}`;
   });
+  const zone = createField('checkout-zone', 'Зона доставки', createSelect('zone', zoneOptions, 'center'), false,
+    `В пределах МКАД бесплатно при заказе от ${formatPrice(FREE_DELIVERY_FROM)}`);
+  zone.classList.add('checkout__courier-only');
 
-  const name = createField('checkout-name', 'Имя',
-    h('input', { className: 'order-form__input', name: 'name', type: 'text', autocomplete: 'name', required: true }), true);
-  const phone = createField('checkout-phone', 'Телефон',
-    h('input', { className: 'order-form__input', name: 'phone', type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: '+7 (900) 000-00-00', required: true }),
-    true, 'Формат: +7 (900) 000-00-00');
   const address = createField('checkout-address', 'Адрес доставки',
     h('input', { className: 'order-form__input', name: 'address', type: 'text', autocomplete: 'street-address', placeholder: 'Улица, дом, квартира', required: true }),
     true, 'При самовывозе не нужен');
+  address.classList.add('checkout__courier-only');
 
-  const agreementInput = h('input', { className: 'order-form__checkbox', type: 'checkbox', id: 'checkout-agreement', name: 'agreement', required: true, 'aria-describedby': 'checkout-agreement-error' });
-  const agreement = h('div', { className: 'order-form__field order-form__field--checkbox' },
-    agreementInput,
-    h('label', { className: 'order-form__label order-form__label--inline', for: 'checkout-agreement' }, 'Согласен на обработку персональных данных ',
-      h('span', { className: 'order-form__required', 'aria-hidden': 'true' }, '*')),
-    h('p', { className: 'order-form__error', id: 'checkout-agreement-error' })
+  const dateInput = h('input', { className: 'order-form__input', name: 'date', type: 'date', required: true, min: getTodayString() });
+  const date = createField('checkout-date', 'Дата', dateInput, true);
+  const time = createField('checkout-time', 'Интервал', createSelect('time', deliveryTimes, '12-15'), false);
+
+  const comment = createField('checkout-comment', 'Комментарий',
+    h('textarea', { className: 'order-form__input order-form__textarea', name: 'comment', rows: '3', maxlength: '500', placeholder: 'Например: код домофона или куда поставить растение' }),
+    false);
+
+  const receiving = h('fieldset', { className: 'order-form__group' },
+    h('legend', { className: 'order-form__legend' }, 'Получение'),
+    deliveryChoice, zone, address,
+    h('div', { className: 'order-form__row checkout__row' }, date, time),
+    comment
   );
 
+  // Дополнительные услуги
+  const extras = h('ul', { className: 'order-form__extras' });
+  Object.entries(orderExtras).forEach(([key, extra]) => {
+    const item = createCheckbox(`checkout-${key}`, 'extras', key, `${extra.title} (+${formatPrice(extra.price)})`, false);
+    extras.append(h('li', {}, item));
+  });
+  const services = h('fieldset', { className: 'order-form__group' },
+    h('legend', { className: 'order-form__legend' }, 'Услуги'),
+    extras
+  );
+
+  const agreement = createCheckbox('checkout-agreement', 'agreement', 'yes', 'Согласен на обработку персональных данных', true);
+
   return h('form', { className: 'order-form cart-drawer__form', id: 'checkout-form', action: '#', method: 'post', novalidate: true },
-    h('h3', { className: 'cart-drawer__subtitle' }, 'Оформление'),
-    delivery, extras, name, phone, address, agreement,
+    h('h3', { className: 'cart-drawer__subtitle' }, 'Оформление заказа'),
+    h('p', { className: 'order-form__hint' }, 'Поля со звёздочкой (*) обязательны. Оплата при получении: картой, наличными или по QR-коду.'),
+    contacts, receiving, services, agreement,
     h('div', { className: 'order-form__actions' },
       h('button', { className: 'button button--primary button--large', type: 'submit' }, 'Оформить заказ'))
   );
+}
+
+// Пустая корзина: можно сразу выбрать растение, как в старой форме заказа
+function createEmptyCart() {
+  const options = { '': 'Выберите растение' };
+  products.filter((item) => item.isAvailable).forEach((item) => {
+    options[item.id] = `${item.title} — от ${formatPrice(calculateFinalPrice(item.price, item.discountPercent))}`;
+  });
+  const select = createSelect('plant', options, '');
+  select.id = 'cart-quick-plant';
+
+  return h('div', { className: 'cart__empty', id: 'cart-empty' },
+    h('p', {}, 'Корзина пуста. Выберите растения в ', h('a', { href: `${BASE_PATH}catalog.html` }, 'каталоге'), ' или прямо здесь:'),
+    h('form', { className: 'cart__quick-add', id: 'cart-quick-add', novalidate: true },
+      h('label', { className: 'order-form__label', for: 'cart-quick-plant' }, 'Что заказываете'),
+      h('div', { className: 'promo__row' }, select, h('button', { className: 'button button--primary', type: 'submit' }, 'Добавить')),
+      h('p', { className: 'order-form__error', id: 'cart-quick-error', role: 'alert' })
+    )
+  );
+}
+
+// Экран после оформления: номер, состав, сумма, когда и куда привезут
+function createConfirmation() {
+  return h('div', { className: 'checkout-done', id: 'checkout-done', hidden: true, tabindex: '-1' },
+    h('p', { className: 'checkout-done__title', id: 'checkout-done-title' }),
+    h('p', { className: 'checkout-done__text', id: 'checkout-done-text' }),
+    h('ul', { className: 'order-total__list', id: 'checkout-done-list' }),
+    h('p', { className: 'order-total__sum', id: 'checkout-done-sum' }),
+    h('p', { className: 'checkout-done__text', id: 'checkout-done-delivery' }),
+    h('button', { className: 'button button--primary', type: 'button', id: 'checkout-done-close' }, 'Продолжить покупки')
+  );
+}
+
+// Вызывается из form.js после успешной проверки формы, до очистки корзины
+function showOrderConfirmation(form) {
+  const result = calculateOrder(form);
+  const orderNumber = String(Date.now()).slice(-6);
+  const name = form.elements.name.value.trim();
+  const isPickup = form.elements.delivery.value === 'pickup';
+  const dateText = new Date(`${form.elements.date.value}T12:00`).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'long' });
+  const timeText = deliveryTimes[form.elements.time.value];
+
+  document.querySelector('#checkout-done-title').textContent = `Заказ №${orderNumber} оформлен`;
+  document.querySelector('#checkout-done-text').textContent =
+    `Спасибо, ${name}! Менеджер перезвонит в течение 15 минут, чтобы подтвердить заказ.`;
+
+  const list = document.querySelector('#checkout-done-list');
+  const fragment = document.createDocumentFragment();
+  result.lines.forEach((line) => fragment.append(createTotalLine(line.text, line.amount)));
+  fragment.append(createTotalLine(result.deliveryText, result.delivery === 0 ? 'бесплатно' : result.delivery));
+  list.replaceChildren(fragment);
+
+  document.querySelector('#checkout-done-sum').textContent = `Итого к оплате: ${formatPrice(result.total)}`;
+  document.querySelector('#checkout-done-delivery').textContent = isPickup
+    ? `Самовывоз из шоурума: ${dateText}, ${timeText}.`
+    : `Доставка ${dateText}, ${timeText}, по адресу: ${form.elements.address.value.trim()}.`;
+
+  cartDrawer.querySelector('#checkout-done').hidden = false;
+  cartDrawer.classList.add('cart-drawer--done');
+}
+
+function hideOrderConfirmation() {
+  if (cartDrawer) {
+    cartDrawer.querySelector('#checkout-done').hidden = true;
+    cartDrawer.classList.remove('cart-drawer--done');
+  }
 }
 
 function createPromoForm() {
@@ -110,8 +228,8 @@ function createCartDrawer() {
       h('button', { className: 'quick-view__close cart-drawer__close', type: 'button', 'aria-label': 'Закрыть корзину' }, '×')
     ),
     h('div', { className: 'cart-drawer__body' },
-      h('p', { className: 'cart__empty', id: 'cart-empty' }, 'Корзина пуста. Выберите растения в ',
-        h('a', { href: `${BASE_PATH}catalog.html` }, 'каталоге'), '.'),
+      createConfirmation(),
+      createEmptyCart(),
       h('ul', { className: 'cart__list', id: 'cart-list' }),
       h('div', { className: 'cart-drawer__filled', id: 'cart-filled' },
         h('button', { className: 'cart__clear', type: 'button', id: 'cart-clear' }, 'Очистить корзину'),
@@ -189,9 +307,10 @@ function renderCartDrawer() {
   cart.forEach((line) => fragment.append(createCartLine(line)));
   list.replaceChildren(fragment);
 
-  list.hidden = isEmpty;
-  cartDrawer.querySelector('#cart-empty').hidden = !isEmpty;
-  cartDrawer.querySelector('#cart-filled').hidden = isEmpty;
+  const isDone = cartDrawer.classList.contains('cart-drawer--done');
+  list.hidden = isEmpty || isDone;
+  cartDrawer.querySelector('#cart-empty').hidden = !isEmpty || isDone;
+  cartDrawer.querySelector('#cart-filled').hidden = isEmpty || isDone;
 
   renderPromo();
   renderOrderTotal(cartDrawer.querySelector('#checkout-form'));
@@ -199,6 +318,7 @@ function renderCartDrawer() {
 
 function openCartDrawer(opener) {
   cartDrawerOpener = opener;
+  hideOrderConfirmation();
   renderCartDrawer();
   cartDrawer.showModal();
   cartDrawer.querySelector('#cart-drawer-title').focus();
@@ -272,7 +392,39 @@ function initCartDrawer() {
     promoInput.focus();
   });
 
-  // Доставка и услуги меняют сумму
+  // Быстрое добавление растения в пустую корзину
+  const quickAdd = cartDrawer.querySelector('#cart-quick-add');
+  const quickPlant = cartDrawer.querySelector('#cart-quick-plant');
+  const quickError = cartDrawer.querySelector('#cart-quick-error');
+  quickAdd.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (quickPlant.value === '') {
+      quickError.textContent = 'Выберите растение из списка';
+      quickPlant.setAttribute('aria-invalid', 'true');
+      quickPlant.focus();
+      return;
+    }
+    quickError.textContent = '';
+    quickPlant.removeAttribute('aria-invalid');
+    addToCart(quickPlant.value);
+    quickPlant.value = '';
+    cartDrawer.querySelector('.cart__size').focus();
+  });
+
+  cartDrawer.querySelector('#checkout-done-close').addEventListener('click', () => cartDrawer.close());
+
+  // Поля зоны и адреса нужны только для курьера
+  const updateCourierFields = () => {
+    const isCourier = checkoutForm.elements.delivery.value === 'courier';
+    checkoutForm.querySelectorAll('.checkout__courier-only').forEach((field) => {
+      field.hidden = !isCourier;
+    });
+  };
+  checkoutForm.addEventListener('change', updateCourierFields);
+  checkoutForm.addEventListener('reset', () => setTimeout(updateCourierFields));
+  updateCourierFields();
+
+  // Доставка, зона и услуги меняют сумму
   checkoutForm.addEventListener('change', () => renderOrderTotal(checkoutForm));
   checkoutForm.addEventListener('reset', () => setTimeout(() => renderOrderTotal(checkoutForm)));
 

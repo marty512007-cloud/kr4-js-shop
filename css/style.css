@@ -2100,24 +2100,8 @@ html:not(.js) .site-nav__list {
   font-weight: 600;
 }
 
-/* ---------- КР №4: учебный блок проверки JavaScript ---------- */
-.js-message {
-  margin: 0 0 12px;
-  font-weight: 500;
-}
 
-.product-output {
-  margin: 0;
-  padding: 16px;
-  overflow-x: auto;
-  color: #f9fafb;
-  font-size: 0.9375rem;
-  white-space: pre-wrap;
-  background-color: #111827;
-  border-radius: 8px;
-}
-
-/* ========== КР №4: элементы, которые добавляет JavaScript ========== */
+/* ========== Элементы, которые добавляет JavaScript ========== */
 
 /* Без JavaScript кнопки корзины не работают — прячем их */
 html:not(.js) .add-to-cart,
@@ -2392,9 +2376,9 @@ html:not(.js) .cart-link {
   flex-shrink: 0;
 }
 
-/* ========== КР №4: самостоятельные доработки ========== */
+/* ========== Избранное, быстрый просмотр, недавние, расчёт заказа ========== */
 
-/* Доработка №1: избранное */
+/* Избранное */
 .product-card__media {
   position: relative;
 }
@@ -2448,7 +2432,7 @@ html:not(.js) .cart-link {
   flex-shrink: 0;
 }
 
-/* Доработка №2: быстрый просмотр */
+/* Быстрый просмотр */
 .quick-view-open {
   position: absolute;
   left: 50%;
@@ -2581,12 +2565,12 @@ html:not(.js) .cart-link {
   border-radius: 3px;
 }
 
-/* Доработка №3: недавно просмотренные */
+/* Недавно просмотренные */
 .recent .section__title {
   margin-bottom: var(--space-lg);
 }
 
-/* Доработка №4: расчёт суммы заказа */
+/* Расчёт суммы заказа */
 .order-total {
   margin-bottom: var(--space-lg);
   padding-bottom: var(--space-md);
@@ -2749,7 +2733,7 @@ html:not(.js) .cart-link {
   grid-column: 1 / -1;
 }
 
-/* Доработка №5: промокод */
+/* Промокод */
 .promo {
   display: grid;
   gap: var(--space-xs);
@@ -2809,7 +2793,7 @@ html:not(.js) .cart-link {
   color: var(--color-success);
 }
 
-/* Доработка №6: подбор растения на главной */
+/* Подбор растения на главной */
 html:not(.js) .picker {
   display: none;
 }
@@ -2910,4 +2894,75 @@ html:not(.js) .picker {
 
 .picker__summary:focus {
   outline: none;
+}
+
+.quick-view__status {
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.quick-view__status--out {
+  color: var(--color-danger);
+}
+
+/* ========== Оформление заказа в корзине ========== */
+.checkout__courier-only[hidden],
+.checkout-done[hidden],
+.cart__empty[hidden] {
+  display: none;
+}
+
+.cart-drawer .order-form__group {
+  padding: var(--space-md) 12px;
+}
+
+.cart-drawer .checkout__row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cart-drawer .order-form__textarea {
+  min-height: 88px;
+}
+
+.cart__empty p {
+  margin-bottom: var(--space-md);
+}
+
+.cart__quick-add {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.cart__quick-add .order-form__select {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkout-done {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-success-bg);
+  border-radius: var(--radius-md);
+}
+
+.checkout-done:focus {
+  outline: none;
+}
+
+.checkout-done__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--title-lg);
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.checkout-done__text {
+  margin: 0;
+}
+
+.checkout-done .button {
+  justify-self: start;
 }

@@ -307,13 +307,18 @@ function initForm(form) {
       return;
     }
 
+    // Оформление в корзине: показываем экран с номером заказа, затем очищаем корзину
+    if (form.id === 'checkout-form') {
+      showOrderConfirmation(form);
+      form.reset();
+      removePromo();
+      clearCart();
+      document.querySelector('#checkout-done').focus();
+      return;
+    }
+
     const successText = getSuccessText(form);
     form.reset();
-
-    if (form.id === 'checkout-form') {
-      clearCart();
-      removePromo();
-    }
 
     const dialog = form.closest('dialog');
     if (dialog) {

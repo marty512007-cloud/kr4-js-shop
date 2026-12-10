@@ -48,9 +48,21 @@ const orderExtras = {
   repot: { title: 'Пересадка в кашпо побольше', price: 350 }
 };
 
-// Доставка: курьер по центру, бесплатно от суммы заказа
-const DELIVERY_PRICE = 390;
+// Зоны курьерской доставки. В пределах МКАД доставка бесплатна от FREE_DELIVERY_FROM
+const deliveryZones = {
+  center: { title: 'Центр', price: 390, time: 'за 2 часа', freeAllowed: true },
+  mkad: { title: 'В пределах МКАД', price: 590, time: 'в тот же день', freeAllowed: true },
+  outside: { title: 'За МКАД до 20 км', price: 990, time: 'на следующий день', freeAllowed: false }
+};
 const FREE_DELIVERY_FROM = 5000;
+
+// Интервалы доставки
+const deliveryTimes = {
+  '9-12': '09:00–12:00',
+  '12-15': '12:00–15:00',
+  '15-18': '15:00–18:00',
+  '18-22': '18:00–22:00'
+};
 
 // Названия меток на карточке
 const badgeNames = {
@@ -59,31 +71,7 @@ const badgeNames = {
   sale: 'Скидка'
 };
 
-// Объект товара (практическое занятие №15). Он же входит в массив products.
-const product = {
-  id: 5,
-  slug: 'zz',
-  latin: 'Zamioculcas zamiifolia',
-  description: 'Глянцевые листья на мясистых стеблях. Запасает воду в клубнях, поэтому спокойно переживёт отпуск хозяина.',
-  title: 'Замиокулькас',
-  category: 'easy',
-  price: 2920,
-  discountPercent: 25,
-  rating: 4.8,
-  popularity: 90,
-  isAvailable: true,
-  badge: '',
-  light: ['shade', 'diffused'],
-  lightText: 'Полутень',
-  waterText: 'Раз в 2 недели',
-  level: 'easy',
-  isPetSafe: false,
-  url: 'plants/zz.html',
-  image: 'zz',
-  alt: 'Замиокулькас в тёмно-зелёном горшке на светлом подоконнике'
-};
-
-// Массив товаров (контрольная работа №4)
+// Каталог товаров
 const products = [
   {
     id: 1,
@@ -173,7 +161,28 @@ const products = [
     image: 'sansevieria',
     alt: 'Сансевиерия в песочном керамическом горшке на светлом подоконнике'
   },
-  product,
+  {
+    id: 5,
+    slug: 'zz',
+    latin: 'Zamioculcas zamiifolia',
+    description: 'Глянцевые листья на мясистых стеблях. Запасает воду в клубнях, поэтому спокойно переживёт отпуск хозяина.',
+    title: 'Замиокулькас',
+    category: 'easy',
+    price: 2920,
+    discountPercent: 25,
+    rating: 4.8,
+    popularity: 90,
+    isAvailable: true,
+    badge: '',
+    light: ['shade', 'diffused'],
+    lightText: 'Полутень',
+    waterText: 'Раз в 2 недели',
+    level: 'easy',
+    isPetSafe: false,
+    url: 'plants/zz.html',
+    image: 'zz',
+    alt: 'Замиокулькас в тёмно-зелёном горшке на светлом подоконнике'
+  },
   {
     id: 6,
     slug: 'calathea',
