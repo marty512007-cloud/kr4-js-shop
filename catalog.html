@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>каталог комнатных растений — Подоконник</title>
+  <meta name="description" content="Каталог комнатных растений с ценами: крупные, неприхотливые, цветущие, ампельные растения и суккуленты. Условия ухода указаны в каждой карточке.">
+  <meta name="theme-color" content="#2F6B3F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Подоконник">
+  <meta property="og:title" content="каталог комнатных растений — Подоконник">
+  <meta property="og:description" content="Каталог комнатных растений с ценами: крупные, неприхотливые, цветущие, ампельные растения и суккуленты. Условия ухода указаны в каждой карточке.">
+  <meta property="og:image" content="images/og-image.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/filters.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/recent.js" defer></script>
+  <script src="js/quick-view.js" defer></script>
+  <script src="js/order-calculator.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к основному содержимому</a>
+<header class="site-header" id="top">
+  <div class="site-header__inner container">
+    <a class="logo site-header__logo" href="index.html"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 36V17a14 14 0 0 1 28 0v19Z" fill="#E3EEDF" stroke="currentColor" stroke-width="3"/><path d="M20 34V22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 25c-5 0-8-3-8-7 5 0 8 3 8 7Zm0-3c0-4 3-7 8-7 0 4-3 7-8 7Z" fill="#2F6B3F"/><path d="M3 36h34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="logo__text">Подоконник</span><span class="visually-hidden"> — на главную</span></a>
+    <a class="cart-link site-header__cart" href="order.html#cart"><svg class="icon cart-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cart-link__label">Корзина</span><span class="cart-link__count">0</span></a>
+    <button class="menu-toggle site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Меню</span>
+    </button>
+    <nav class="site-nav site-header__nav" id="site-nav" aria-label="Основная навигация">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li><li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li><li class="site-nav__item"><a class="site-nav__link" href="care.html">Уход</a></li><li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li><li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <a class="site-header__phone" href="tel:+74955550123">+7 (495) 555-01-23</a>
+  </div>
+</header>
+<nav class="breadcrumbs container" aria-label="Хлебные крошки"><ol class="breadcrumbs__list"><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li><li class="breadcrumbs__item"><span class="breadcrumbs__current" aria-current="page">Каталог</span></li></ol></nav>
+<main class="main" id="main">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-header__title">Каталог растений</h1>
+      <p class="page-header__text">12 видов в шоуруме у метро «Баррикадная». Ищите растение по названию, выбирайте категорию и сортируйте по цене. Все растения продаются в горшке с грунтом.</p>
+    </header>
+    <nav class="category-nav" aria-label="Категории каталога">
+      <ul class="category-nav__list"><li class="category-nav__item"><a class="category-nav__link" href="catalog.html" data-category="all">Все растения</a></li><li class="category-nav__item"><a class="category-nav__link" href="catalog.html?category=large" data-category="large">Крупные растения</a></li><li class="category-nav__item"><a class="category-nav__link" href="catalog.html?category=easy" data-category="easy">Неприхотливые</a></li><li class="category-nav__item"><a class="category-nav__link" href="catalog.html?category=decor" data-category="decor">Декоративные и цветущие</a></li><li class="category-nav__item"><a class="category-nav__link" href="catalog.html?category=ampel" data-category="ampel">Ампельные</a></li><li class="category-nav__item"><a class="category-nav__link" href="catalog.html?category=succulents" data-category="succulents">Суккуленты и кактусы</a></li></ul>
+    </nav>
+    <div class="catalog">
+      <aside class="filters catalog__filters" aria-labelledby="filters-title">
+        <div class="filters__head">
+          <h2 class="filters__title" id="filters-title">Фильтры</h2>
+          <button class="filters__toggle" type="button" aria-expanded="false" aria-controls="filters-form">Показать фильтры</button>
+        </div>
+        <form class="filters__form" id="filters-form" action="catalog.html" method="get">
+          <fieldset class="filters__group">
+            <legend class="filters__legend">Освещение</legend>
+            <ul class="filters__options">
+              <li class="filters__option"><input class="filters__control" type="radio" id="f-light-any" name="light" value="any" checked><label class="filters__label" for="f-light-any">Любое</label></li><li class="filters__option"><input class="filters__control" type="radio" id="f-light-shade" name="light" value="shade"><label class="filters__label" for="f-light-shade">Тень и полутень</label></li><li class="filters__option"><input class="filters__control" type="radio" id="f-light-diffused" name="light" value="diffused"><label class="filters__label" for="f-light-diffused">Рассеянный свет</label></li><li class="filters__option"><input class="filters__control" type="radio" id="f-light-sun" name="light" value="sun"><label class="filters__label" for="f-light-sun">Прямое солнце</label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend class="filters__legend">Сложность ухода</legend>
+            <ul class="filters__options">
+              <li class="filters__option"><input class="filters__control" type="checkbox" id="f-level-easy" name="level" value="easy"><label class="filters__label" for="f-level-easy">Лёгкий</label></li><li class="filters__option"><input class="filters__control" type="checkbox" id="f-level-medium" name="level" value="medium"><label class="filters__label" for="f-level-medium">Средний</label></li><li class="filters__option"><input class="filters__control" type="checkbox" id="f-level-hard" name="level" value="hard"><label class="filters__label" for="f-level-hard">Сложный</label></li>
+            </ul>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend class="filters__legend">Цена, ₽</legend>
+            <div class="filters__range">
+              <div class="filters__range-field">
+                <label class="filters__label" for="price-from">от</label>
+                <input class="filters__input" id="price-from" name="price-from" type="number" min="0" step="100" inputmode="numeric" placeholder="590">
+              </div>
+              <div class="filters__range-field">
+                <label class="filters__label" for="price-to">до</label>
+                <input class="filters__input" id="price-to" name="price-to" type="number" min="0" step="100" inputmode="numeric" placeholder="4200">
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend class="filters__legend">Дополнительно</legend>
+            <ul class="filters__options">
+              <li class="filters__option"><input class="filters__control" type="checkbox" id="f-pets-safe" name="pets" value="safe"><label class="filters__label" for="f-pets-safe">Безопасно для животных</label></li><li class="filters__option"><input class="filters__control" type="checkbox" id="f-sale-yes" name="sale" value="yes"><label class="filters__label" for="f-sale-yes">Со скидкой</label></li><li class="filters__option"><input class="filters__control" type="checkbox" id="f-favorites" name="favorites" value="yes"><label class="filters__label" for="f-favorites">Только избранное (<span class="favorites-count">0</span>)</label></li>
+            </ul>
+          </fieldset>
+          <div class="filters__actions">
+            <button class="button button--primary" type="submit">Применить</button>
+            <button class="button button--secondary" type="reset">Сбросить</button>
+          </div>
+        </form>
+      </aside>
+      <div class="catalog__content">
+        <div class="catalog__toolbar">
+          <div class="catalog__search">
+            <label class="catalog__label" for="search">Поиск по названию</label>
+            <input class="catalog__search-input" id="search" name="q" type="search" placeholder="Например, монстера" autocomplete="off" enterkeyhint="search">
+          </div>
+          <div class="catalog__sort">
+            <label class="catalog__label" for="category">Категория</label>
+            <select class="catalog__sort-select" id="category" name="category">
+              <option value="all">Все категории</option>
+              <option value="large">Крупные растения</option>
+              <option value="easy">Неприхотливые</option>
+              <option value="decor">Декоративные и цветущие</option>
+              <option value="ampel">Ампельные</option>
+              <option value="succulents">Суккуленты и кактусы</option>
+            </select>
+          </div>
+          <div class="catalog__sort">
+            <label class="catalog__label" for="sort">Сортировка</label>
+            <select class="catalog__sort-select" id="sort" name="sort">
+              <option value="popular">Сначала популярные</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name-asc">По названию: А → Я</option>
+              <option value="name-desc">По названию: Я → А</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+          </div>
+        </div>
+        <p class="catalog__count" id="catalog-count" role="status">Найдено: 12 растений</p>
+        <div class="products-grid products-grid--catalog" id="catalog-grid"></div>
+        <div class="catalog__empty" id="catalog-empty" hidden>
+          <p class="catalog__empty-title">Ничего не найдено</p>
+          <p class="catalog__empty-text">Попробуйте изменить запрос или сбросить фильтры.</p>
+          <button class="button button--secondary" type="button" id="catalog-reset">Сбросить поиск и фильтры</button>
+        </div>
+        <noscript>
+          <p class="catalog__noscript">Каталог собирается с помощью JavaScript. Включите JavaScript в браузере или посмотрите <a href="index.html#popular">популярные растения</a> на главной.</p>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <section class="site-footer__col site-footer__col--about" aria-labelledby="footer-about">
+      <h2 class="site-footer__title" id="footer-about">Подоконник</h2>
+      <p class="site-footer__text">Комнатные растения с доставкой по Москве. Привозим в горшке, объясняем уход и помогаем, если растению стало плохо.</p>
+    </section>
+    <nav class="site-footer__col" aria-labelledby="footer-nav">
+      <h2 class="site-footer__title" id="footer-nav">Разделы</h2>
+      <ul class="site-footer__list">
+        <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+        <li><a class="site-footer__link" href="care.html">Уход за растениями</a></li>
+        <li><a class="site-footer__link" href="order.html">Оформить заказ</a></li>
+        <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+    <section class="site-footer__col" aria-labelledby="footer-contacts">
+      <h2 class="site-footer__title" id="footer-contacts">Связаться</h2>
+      <address class="site-footer__address">
+        <a class="site-footer__link" href="tel:+74955550123">+7 (495) 555-01-23</a><br>
+        <a class="site-footer__link" href="mailto:hello@podokonnik.example">hello@podokonnik.example</a><br>
+        Москва, ул. Большая Грузинская, 12
+      </address>
+    </section>
+    <section class="site-footer__col" aria-labelledby="footer-hours">
+      <h2 class="site-footer__title" id="footer-hours">Шоурум</h2>
+      <p class="site-footer__text">Ежедневно с 10:00 до 21:00. Доставка с 9:00 до 22:00.</p>
+    </section>
+  </div>
+  <div class="site-footer__bottom container">
+    <p>© 2026 Подоконник. Учебный проект по дисциплине «Фронтенд и бэкенд разработка».</p>
+    <p>Выполнил: Оганисян Артур, группа ЭФБО-11-25</p>
+  </div>
+</footer>
+<a class="to-top" href="#top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5 5 12m7-7 7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">Наверх</span></a>
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title" aria-describedby="order-dialog-text">
+  <div class="order-dialog__header">
+    <h2 class="order-dialog__title" id="order-dialog-title">Быстрая заявка</h2>
+    <button class="order-dialog__close" type="button" data-close-dialog>
+      <span aria-hidden="true">×</span><span class="visually-hidden">Закрыть окно заявки</span>
+    </button>
+  </div>
+  <p class="order-dialog__text" id="order-dialog-text">Оставьте телефон, и мы перезвоним в течение 15 минут, чтобы уточнить размер и время доставки. Поля со звёздочкой обязательны.</p>
+  <form class="order-form order-form--compact" id="quick-form" action="#" method="post" novalidate>
+    <div class="order-form__field">
+      <label class="order-form__label" for="quick-plant">Растение <span class="order-form__required" aria-hidden="true">*</span></label>
+      <select class="order-form__input order-form__select" id="quick-plant" name="plant" required aria-describedby="quick-plant-error">
+        <option value="">Выберите растение</option><option value="Монстера деликатесная">Монстера деликатесная</option><option value="Фикус лировидный">Фикус лировидный</option><option value="Сансевиерия">Сансевиерия</option><option value="Замиокулькас">Замиокулькас</option><option value="Калатея орбифолия">Калатея орбифолия</option><option value="Спатифиллум">Спатифиллум</option><option value="Эпипремнум золотистый">Эпипремнум золотистый</option><option value="Хлорофитум хохлатый">Хлорофитум хохлатый</option><option value="Цереус перуанский">Цереус перуанский</option><option value="Эхеверия изящная">Эхеверия изящная</option><option value="Хамедорея изящная">Хамедорея изящная</option><option value="Алоэ вера">Алоэ вера</option>
+      </select>
+      <p class="order-form__error" id="quick-plant-error"></p>
+    </div>
+    <div class="order-form__field">
+      <label class="order-form__label" for="quick-name">Имя <span class="order-form__required" aria-hidden="true">*</span></label>
+      <input class="order-form__input" id="quick-name" name="name" type="text" minlength="2" autocomplete="given-name" required aria-describedby="quick-name-error">
+      <p class="order-form__error" id="quick-name-error"></p>
+    </div>
+    <div class="order-form__field">
+      <label class="order-form__label" for="quick-phone">Телефон <span class="order-form__required" aria-hidden="true">*</span></label>
+      <input class="order-form__input" id="quick-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required aria-describedby="quick-phone-hint quick-phone-error">
+      <p class="order-form__hint" id="quick-phone-hint">Формат: +7 (900) 000-00-00</p>
+      <p class="order-form__error" id="quick-phone-error"></p>
+    </div>
+    <div class="order-form__field order-form__field--checkbox">
+      <input class="order-form__checkbox" id="quick-agreement" name="agreement" type="checkbox" required aria-describedby="quick-agreement-error">
+      <label class="order-form__label order-form__label--inline" for="quick-agreement">Согласен на обработку персональных данных <span class="order-form__required" aria-hidden="true">*</span></label>
+      <p class="order-form__error" id="quick-agreement-error"></p>
+    </div>
+    <div class="order-form__actions">
+      <button class="button button--secondary" type="button" data-close-dialog>Отмена</button>
+      <button class="button button--primary" type="submit">Отправить заявку</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <p class="toast__text" id="toast-text">Заявка отправлена. Мы перезвоним в течение 15 минут.</p>
+</div>
+</body>
+</html>
