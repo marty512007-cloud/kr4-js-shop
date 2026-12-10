@@ -2136,12 +2136,14 @@ html:not(.js) .cart-link {
   flex-shrink: 0;
   margin-left: auto;
   padding: 8px 12px;
+  font: inherit;
   font-weight: 600;
   color: var(--color-text);
   text-decoration: none;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 999px;
+  cursor: pointer;
 }
 
 .cart-link:hover {
@@ -2298,33 +2300,7 @@ html:not(.js) .cart-link {
   background-color: var(--color-success-bg);
 }
 
-/* Корзина на странице заказа */
-.cart {
-  margin-bottom: var(--space-lg);
-  padding: var(--space-md);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.cart__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-sm);
-}
-
-.cart__heading {
-  margin: 0;
-  font-size: var(--title-md);
-}
-
-.cart__heading:focus {
-  outline: none;
-}
-
+/* Строки корзины */
 .cart__clear,
 .cart__remove {
   min-height: var(--tap-size);
@@ -2411,10 +2387,6 @@ html:not(.js) .cart-link {
   text-align: right;
 }
 
-/* Растение в форме не обязательно, если товары уже в корзине */
-.order-form__field--optional .order-form__required {
-  display: none;
-}
 
 .logo__mark {
   flex-shrink: 0;
@@ -2655,4 +2627,287 @@ html:not(.js) .cart-link {
 
 .order-total__note:empty {
   display: none;
+}
+
+/* ========== Корзина в выезжающей панели (вместо страницы заказа) ========== */
+.cart-drawer {
+  width: min(460px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 0;
+  box-shadow: var(--shadow-raised);
+  overflow-y: auto;
+}
+
+.cart-drawer[open] {
+  animation: drawer-in 0.25s ease-out;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.cart-drawer::backdrop {
+  background-color: rgba(23, 39, 29, 0.6);
+}
+
+.cart-drawer__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-drawer__title {
+  margin: 0;
+  font-size: var(--title-lg);
+}
+
+.cart-drawer__title:focus {
+  outline: none;
+}
+
+.cart-drawer__close {
+  position: static;
+  flex-shrink: 0;
+}
+
+.cart-drawer__body {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.cart-drawer__filled {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.cart-drawer__filled[hidden] {
+  display: none;
+}
+
+.cart-drawer__subtitle {
+  margin-bottom: var(--space-sm);
+  font-size: var(--title-md);
+}
+
+.cart-drawer .cart__clear {
+  justify-self: start;
+  margin-top: calc(-1 * var(--space-md));
+}
+
+.cart-drawer .order-total {
+  padding: var(--space-md);
+  background-color: var(--color-surface-accent);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.cart-drawer__form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.cart__item {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cart__title {
+  grid-column: 1 / -1;
+}
+
+.cart__size {
+  justify-self: start;
+  min-height: var(--tap-size);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--text-sm);
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-sm);
+}
+
+.cart__price {
+  grid-column: 1 / -1;
+}
+
+.cart__controls {
+  grid-column: 1 / -1;
+}
+
+/* Доработка №5: промокод */
+.promo {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.promo__row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.promo__row[hidden] {
+  display: none;
+}
+
+.promo__row .order-form__input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.promo__row .order-form__input::placeholder {
+  text-transform: none;
+}
+
+.promo__applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 8px 12px;
+  font-weight: 600;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border-radius: var(--radius-sm);
+}
+
+.promo__applied[hidden] {
+  display: none;
+}
+
+.promo__message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-success);
+}
+
+.promo__message--error {
+  color: var(--color-danger);
+}
+
+.promo__message:empty {
+  display: none;
+}
+
+.order-total__line--discount {
+  color: var(--color-success);
+}
+
+/* Доработка №6: подбор растения на главной */
+html:not(.js) .picker {
+  display: none;
+}
+
+.picker {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.picker__title {
+  font-size: var(--title-md);
+}
+
+.picker__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker__legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font-weight: 600;
+}
+
+.picker__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.picker__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picker__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding: 8px 16px;
+  font-weight: 500;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.picker__option:hover {
+  border-color: var(--color-primary);
+}
+
+.picker__input:checked + .picker__option {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.picker__input:focus-visible + .picker__option {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.picker__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.picker__budget {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 200px;
+}
+
+.picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.picker__result {
+  margin-top: var(--space-lg);
+}
+
+.picker__summary {
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+}
+
+.picker__summary:focus {
+  outline: none;
 }

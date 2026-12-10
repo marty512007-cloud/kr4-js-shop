@@ -16,12 +16,6 @@ const levelNames = {
 let quickViewDialog = null;
 let quickViewOpener = null;
 
-// Цена растения в выбранном размере, округление до 10 ₽
-function getSizePrice(item, size) {
-  const basePrice = calculateFinalPrice(item.price, item.discountPercent);
-  return Math.round(basePrice * potSizes[size].multiplier / 10) * 10;
-}
-
 // Каркас окна: заголовок и кнопка закрытия, остальное заполняется при открытии
 function createQuickViewDialog() {
   const dialog = document.createElement('dialog');

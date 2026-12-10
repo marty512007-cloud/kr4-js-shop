@@ -472,9 +472,6 @@
     flex: 2 1 260px;
   }
 
-  .cart__item {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
 }
 
 @media (min-width: 768px) {

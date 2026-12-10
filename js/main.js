@@ -267,9 +267,10 @@ function initApp() {
   initCatalog();
   initRecent();
   initCart();
+  initCartDrawer();
   initQuickView();
+  initPicker();
   initForms();
-  initOrderCalculator();
   console.log(`Каталог: ${products.length} товаров, в корзине: ${getCartCount()}`);
 }
 

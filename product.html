@@ -25,10 +25,13 @@
   <script src="js/search.js" defer></script>
   <script src="js/filters.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/promo.js" defer></script>
+  <script src="js/order-calculator.js" defer></script>
   <script src="js/favorites.js" defer></script>
   <script src="js/recent.js" defer></script>
   <script src="js/quick-view.js" defer></script>
-  <script src="js/order-calculator.js" defer></script>
+  <script src="js/cart-drawer.js" defer></script>
+  <script src="js/picker.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -38,14 +41,14 @@
 <header class="site-header" id="top">
   <div class="site-header__inner container">
     <a class="logo site-header__logo" href="index.html"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 36V17a14 14 0 0 1 28 0v19Z" fill="#E3EEDF" stroke="currentColor" stroke-width="3"/><path d="M20 34V22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 25c-5 0-8-3-8-7 5 0 8 3 8 7Zm0-3c0-4 3-7 8-7 0 4-3 7-8 7Z" fill="#2F6B3F"/><path d="M3 36h34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="logo__text">Подоконник</span><span class="visually-hidden"> — на главную</span></a>
-    <a class="cart-link site-header__cart" href="order.html#cart"><svg class="icon cart-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cart-link__label">Корзина</span><span class="cart-link__count">0</span></a>
+    <button class="cart-link site-header__cart" type="button" aria-haspopup="dialog"><svg class="icon cart-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="cart-link__label">Корзина</span><span class="cart-link__count">0</span></button>
     <button class="menu-toggle site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle__icon" aria-hidden="true"></span>
       <span class="menu-toggle__label">Меню</span>
     </button>
     <nav class="site-nav site-header__nav" id="site-nav" aria-label="Основная навигация">
       <ul class="site-nav__list">
-        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li><li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li><li class="site-nav__item"><a class="site-nav__link" href="care.html">Уход</a></li><li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li><li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li><li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li><li class="site-nav__item"><a class="site-nav__link" href="care.html">Уход</a></li><li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
       </ul>
     </nav>
     <a class="site-header__phone" href="tel:+74955550123">+7 (495) 555-01-23</a>
@@ -76,7 +79,7 @@
           <p class="product__price"><span class="visually-hidden">Цена: </span>от 3 490 ₽</p>
           <p class="product__stock"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>В наличии в шоуруме, размер S</span></p>
           <div class="product__actions">
-            <a class="button button--primary button--large product__button" href="order.html?plant=monstera" data-product="Монстера деликатесная">Заказать</a>
+            <a class="button button--primary button--large product__button" href="contacts.html" data-product="Монстера деликатесная">Купить в 1 клик</a>
             <button class="button button--secondary button--large add-to-cart" type="button" data-id="1">В корзину</button>
             <a class="button button--secondary button--large" href="#sizes">Выбрать размер</a>
           </div>
@@ -136,7 +139,7 @@
     <ul class="care-list product-card__care" aria-label="Условия содержания"><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>Яркий рассеянный</span></li><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5C9 7 6 10.4 6 14.2a6 6 0 0 0 12 0C18 10.4 15 7 12 2.5Z" fill="currentColor"/></svg><span>Раз в 7–10 дней</span></li></ul>
     <div class="product-card__footer">
       <p class="product-card__price"><span class="visually-hidden">Цена: </span>4 200 ₽</p>
-      <a class="button button--primary product-card__button" href="order.html?plant=fiddle" data-product="Фикус лировидный">Заказать<span class="visually-hidden">: Фикус лировидный</span></a>
+      <a class="button button--primary product-card__button" href="contacts.html" data-product="Фикус лировидный">Заказать<span class="visually-hidden">: Фикус лировидный</span></a>
     </div>
   </div>
 </article><article class="product-card">
@@ -148,7 +151,7 @@
     <ul class="care-list product-card__care" aria-label="Условия содержания"><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>Полутень</span></li><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5C9 7 6 10.4 6 14.2a6 6 0 0 0 12 0C18 10.4 15 7 12 2.5Z" fill="currentColor"/></svg><span>Раз в 5–7 дней</span></li><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="18.5" cy="10" rx="2.2" ry="2.8"/><path d="M12 11c-3 0-6 4.5-6 7 0 2 2 2.5 3 2.5s2-.7 3-.7 2 .7 3 .7 3-.5 3-2.5c0-2.5-3-7-6-7Z"/></g></svg><span>Безопасно для животных</span></li></ul>
     <div class="product-card__footer">
       <p class="product-card__price"><span class="visually-hidden">Цена: </span>1 890 ₽</p>
-      <a class="button button--primary product-card__button" href="order.html?plant=palm" data-product="Хамедорея изящная">Заказать<span class="visually-hidden">: Хамедорея изящная</span></a>
+      <a class="button button--primary product-card__button" href="contacts.html" data-product="Хамедорея изящная">Заказать<span class="visually-hidden">: Хамедорея изящная</span></a>
     </div>
   </div>
 </article><article class="product-card product-card--discount">
@@ -160,7 +163,7 @@
     <ul class="care-list product-card__care" aria-label="Условия содержания"><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>Полутень</span></li><li class="care-list__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5C9 7 6 10.4 6 14.2a6 6 0 0 0 12 0C18 10.4 15 7 12 2.5Z" fill="currentColor"/></svg><span>Раз в 2 недели</span></li></ul>
     <div class="product-card__footer">
       <p class="product-card__price"><span class="visually-hidden">Цена: </span>2 190 ₽ <s class="product-card__old-price"><span class="visually-hidden">Старая цена: </span>2 920 ₽</s></p>
-      <a class="button button--primary product-card__button" href="order.html?plant=zz" data-product="Замиокулькас">Заказать<span class="visually-hidden">: Замиокулькас</span></a>
+      <a class="button button--primary product-card__button" href="contacts.html" data-product="Замиокулькас">Заказать<span class="visually-hidden">: Замиокулькас</span></a>
     </div>
   </div>
 </article>
@@ -179,7 +182,6 @@
       <ul class="site-footer__list">
         <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
         <li><a class="site-footer__link" href="care.html">Уход за растениями</a></li>
-        <li><a class="site-footer__link" href="order.html">Оформить заказ</a></li>
         <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
       </ul>
     </nav>

@@ -1,6 +1,7 @@
 /*
   form.js — валидация форм и сообщения на странице.
-  Формы: быстрая заявка (#quick-form), заказ (#order-form), обратная связь (#feedback-form).
+  Формы: быстрая заявка (#quick-form), оформление заказа в корзине (#checkout-form),
+  обратная связь (#feedback-form).
   Ошибки выводятся текстом под полем, итог — в блоке .form-message.
   alert() не используется, данные пользователя выводятся только через textContent.
 */
@@ -234,7 +235,7 @@ function getSuccessText(form) {
   const greeting = name ? `Спасибо, ${name}!` : 'Спасибо!';
   const texts = {
     'quick-form': 'Ваша заявка отправлена, перезвоним в течение 15 минут.',
-    'order-form': 'Заказ оформлен, менеджер перезвонит для подтверждения.',
+    'checkout-form': 'Заказ оформлен, менеджер перезвонит для подтверждения.',
     'feedback-form': 'Сообщение отправлено, ответим в течение рабочего дня.'
   };
   return `${greeting} ${texts[form.id] || 'Форма отправлена.'}`;
@@ -309,8 +310,9 @@ function initForm(form) {
     const successText = getSuccessText(form);
     form.reset();
 
-    if (form.id === 'order-form' && typeof clearCart === 'function') {
+    if (form.id === 'checkout-form') {
       clearCart();
+      removePromo();
     }
 
     const dialog = form.closest('dialog');
@@ -327,17 +329,21 @@ function initForm(form) {
     setTimeout(() => {
       fields.forEach(clearFieldState);
       hideFormMessage(form);
-      updateAddressField();
+      updateAddressField(form);
     });
   });
+
+  // При самовывозе поле адреса отключается
+  form.querySelectorAll('input[name="delivery"]').forEach((radio) => {
+    radio.addEventListener('change', () => updateAddressField(form));
+  });
+  updateAddressField(form);
 }
 
-// ---------- Страница заказа ----------
-
-// При самовывозе адрес не нужен: поле отключается
-function updateAddressField() {
-  const address = document.querySelector('#order-address');
-  const pickup = document.querySelector('#delivery-pickup');
+// При самовывозе адрес не нужен: поле отключается и не проверяется
+function updateAddressField(form) {
+  const address = form.elements.address;
+  const pickup = form.querySelector('input[name="delivery"][value="pickup"]');
   if (!address || !pickup) {
     return;
   }
@@ -347,31 +353,6 @@ function updateAddressField() {
   }
 }
 
-function initOrderPage() {
-  const orderPlant = document.querySelector('#order-plant');
-  const orderDate = document.querySelector('#order-date');
-
-  // Растение из ссылки order.html?plant=monstera выбирается автоматически
-  if (orderPlant) {
-    const plant = new URLSearchParams(window.location.search).get('plant');
-    const option = Array.from(orderPlant.options).find((item) => item.value === plant);
-    if (option) {
-      orderPlant.value = plant;
-    }
-  }
-
-  // Нельзя выбрать прошедшую дату доставки
-  if (orderDate) {
-    orderDate.min = getTodayString();
-  }
-
-  document.querySelectorAll('input[name="delivery"]').forEach((radio) => {
-    radio.addEventListener('change', updateAddressField);
-  });
-  updateAddressField();
-}
-
 function initForms() {
   document.querySelectorAll('form.order-form').forEach(initForm);
-  initOrderPage();
 }
